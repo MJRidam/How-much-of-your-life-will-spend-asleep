@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>How much of your life will you spend asleep?</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    </head>
+    <style>
+    .sleepy-title {
+    font-family: 'Caveat', cursive;
+    font-size: 55px;
+    font-weight: 700;
+    text-align: center;
+    color: #c4b5fd;
+    text-shadow: 0 0 15px #a78bfa;
+    padding: 25px;
+    animation: sleepy 3s ease-in-out infinite;
+}
+
+.zzz-title {
+    display: inline-block;
+    font-size: 30px;
+    color: #67e8f9;
+    animation: zzzFloat 2s ease-in-out infinite;
+}
+
+@keyframes sleepy {
+    0%, 100% {
+        transform: translateY(0px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(5px) rotate(1deg);
+    }
+}
+
+@keyframes zzzFloat {
+    0% {
+        transform: translateY(5px);
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-15px);
+        opacity: 1;
+    }
+}
+
+/* NIGHT SKY BACKGROUND */
+
+body {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+.night-sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle at 80% 15%, #27345c 0%, transparent 30%),
+        radial-gradient(circle at 15% 80%, #1c3150 0%, transparent 35%),
+        #0b1020;
+
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+/* Keep website content above the sky */
+
+body > :not(.night-sky) {
+    position: relative;
+    z-index: 1;
+}
+
+/* MOON */
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff4c2;
+    box-shadow: 0 0 25px #fff4c2,
+                0 0 60px #fef3c7;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: -18px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #151d35;
+}
+
+/* TWINKLING STARS */
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: 22px;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.star:nth-of-type(even) {
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* FLOATING CLOUDS */
+
+.cloud {
+    position: absolute;
+    font-size: 55px;
+    opacity: 0.35;
+    animation: floatCloud 18s linear infinite;
+}
+
+.cloud1 {
+    top: 25%;
+    left: -100px;
+}
+
+.cloud2 {
+    top: 55%;
+    left: -150px;
+    font-size: 75px;
+    animation-delay: 6s;
+}
+
+.cloud3 {
+    top: 75%;
+    left: -120px;
+    font-size: 45px;
+    animation-delay: 12s;
+}
+
+@keyframes floatCloud {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+/* SLEEPING BEAR */
+
+.sleeping-bear {
+    position: absolute;
+    right: 7%;
+    bottom: 7%;
+    font-size: 55px;
+    animation: bearSleep 3s ease-in-out infinite;
+}
+
+@keyframes bearSleep {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex flex-col items-center px-4">
+
+    <h1 class="sleepy-title">
+        How much of your life will you spend asleep?
+        <span class="zzz-title">Zzz...</span>
+    </h1>
+
+    <div class="bg-gray-800 p-8 rounded-xl w-full max-w-xl mt-6">
+        
+<!-- ANIMATED NIGHT SKY -->
+<div class="night-sky">
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Twinkling stars -->
+    <span class="star" style="top:10%; left:10%;">✦</span>
+    <span class="star" style="top:20%; left:30%;">✧</span>
+    <span class="star" style="top:35%; left:75%;">✦</span>
+    <span class="star" style="top:15%; left:60%;">✧</span>
+    <span class="star" style="top:50%; left:20%;">✦</span>
+    <span class="star" style="top:65%; left:85%;">✧</span>
+    <span class="star" style="top:80%; left:40%;">✦</span>
+    <span class="star" style="top:75%; left:65%;">✧</span>
+    <span class="star" style="top:40%; left:45%;">✦</span>
+    <span class="star" style="top:90%; left:15%;">✧</span>
+
+    <!-- Floating clouds -->
+    <div class="cloud cloud1">☁️</div>
+    <div class="cloud cloud2">☁️</div>
+    <div class="cloud cloud3">☁️</div>
+
+    <!-- Sleeping bear -->
+    <div class="sleeping-bear">🐻💤</div>
+    <!-- SLEEPY WEBSITE TITLE -->
+
+<h1 class="sleepy-title">
+    How much of your life will you spend asleep?
+    <span class="zzz-title">Zzz...</span>
+</h1>
+</div>
+
+
+        <!-- Sleeping Character -->
+
+        <div class="relative flex flex-col items-center p-6">
+
+            <div class="text-7xl sleeping">
+                😴
+            </div>
+
+            <span class="zzz absolute text-cyan-400 text-2xl font-bold"
+                  style="top: 0; right: 30%;">
+                Zzz
+            </span>
+
+            <p class="text-gray-400 mt-4 italic">
+                Sweet dreams!
+            </p>
+
+        </div>
+
+        <!-- Slider -->
+
+        <label class="text-xl font-semibold">
+            Hours of sleep per day:
+        </label>
+
+        <input
+            type="range"
+            id="size"
+            min="1"
+            max="12"
+            value="8"
+            class="w-full mt-6 accent-cyan-400"
+        >
+
+        <p class="text-center text-xl font-semibold p-4">
+            Hours: <span id="sizeLabel">8</span>
+        </p>
+
+        <!-- Progress Bar -->
+
+        <div class="mt-6">
+
+            <h2 class="text-xl font-bold mb-4 text-center">
+                Your sleeping life
+            </h2>
+
+            <div class="flex justify-between mb-2 text-sm">
+
+                <span class="text-green-400">
+                    Sleeping: <span id="sleepPercent">33.3</span>%
+                </span>
+
+                <span class="text-gray-400">
+                    Awake: <span id="awakePercent">66.7</span>%
+                </span>
+
+            </div>
+
+            <div class="flex w-full h-5 bg-gray-600 rounded-full overflow-hidden">
+
+                <div
+                    id="sleepBar"
+                    class="bg-green-500 h-full"
+                    style="width: 33.33%">
+                </div>
+
+                <div
+                    id="awakeBar"
+                    class="bg-gray-500 h-full"
+                    style="width: 66.67%">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Calculate Checkbox -->
+
+        <div class="flex items-center justify-center gap-3 mt-8">
+
+            <input
+                type="checkbox"
+                id="calculate"
+                class="w-5 h-5 accent-cyan-400"
+            >
+
+            <label for="calculate" class="text-lg">
+                Calculate my sleeping time
+            </label>
+
+        </div>
+
+        <!-- Results -->
+
+        <div id="result" class="text-center mt-8 hidden">
+
+            <h2 class="text-2xl font-bold text-cyan-400">
+                Your Results
+            </h2>
+
+            <p class="mt-4">
+                Average human lifespan: 75 years
+            </p>
+
+            <p class="mt-4 text-lg">
+                Years spent sleeping:
+                <span id="years" class="text-green-400 font-bold"></span>
+            </p>
+
+            <p class="mt-4 text-lg">
+                Percentage of life spent sleeping:
+                <span id="percentage" class="text-cyan-400 font-bold"></span>
+            </p>
+
+            <p class="mt-4 text-lg">
+                Years awake:
+                <span id="awake" class="text-yellow-400 font-bold"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const slider = document.getElementById("size");
+        const sizeLabel = document.getElementById("sizeLabel");
+
+        const calculate = document.getElementById("calculate");
+        const result = document.getElementById("result");
+
+        const sleepBar = document.getElementById("sleepBar");
+        const awakeBar = document.getElementById("awakeBar");
+
+        // Update everything when slider moves
+
+        function updateSlider() {
+
+            const hours = Number(slider.value);
+
+            sizeLabel.textContent = hours;
+
+            const sleep = (hours / 24) * 100;
+            const awake = 100 - sleep;
+
+            document.getElementById("sleepPercent").textContent =
+                sleep.toFixed(1);
+
+            document.getElementById("awakePercent").textContent =
+                awake.toFixed(1);
+
+            sleepBar.style.width = sleep + "%";
+            awakeBar.style.width = awake + "%";
+
+            // Hide old results when slider changes
+
+            calculate.checked = false;
+            result.classList.add("hidden");
+
+        }
+
+        slider.addEventListener("input", updateSlider);
+
+        // Calculate sleeping years
+
+        calculate.addEventListener("change", () => {
+
+            if (calculate.checked) {
+
+                const hours = Number(slider.value);
+                const lifespan = 75;
+
+                const sleepingYears = (hours / 24) * lifespan;
+                const awakeYears = lifespan - sleepingYears;
+                const percentage = (hours / 24) * 100;
+
+                document.getElementById("years").textContent =
+                    sleepingYears.toFixed(1) + " years";
+
+                document.getElementById("percentage").textContent =
+                    percentage.toFixed(1) + "%";
+
+                document.getElementById("awake").textContent =
+                    awakeYears.toFixed(1) + " years";
+
+                result.classList.remove("hidden");
+
+            } else {
+
+                result.classList.add("hidden");
+
+            }
+
+        });
+
+    </script>
+
+
+    </body>
+</html>
