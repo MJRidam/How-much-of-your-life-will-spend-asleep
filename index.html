@@ -183,8 +183,59 @@ body > :not(.night-sky) {
         transform: translateY(-15px) rotate(5deg);
     }
 }
+body.light-mode .night-sky {
+    background: linear-gradient(
+        to bottom,
+        #7dd3fc,
+        #bae6fd,
+        #fef3c7
+    );
+}
 
-    </style>
+/* MOON BECOMES SUN */
+
+body.light-mode .moon {
+    background: #facc15;
+    box-shadow: 0 0 30px #facc15,
+                0 0 70px #fde68a;
+}
+
+body.light-mode .moon::after {
+    display: none;
+}
+
+/* HIDE STARS */
+
+body.light-mode .star {
+    display: none;
+}
+
+/* BRIGHTER CLOUDS */
+
+body.light-mode .cloud {
+    opacity: 0.9;
+}
+
+/* LIGHT CALCULATOR */
+
+body.light-mode .bg-gray-800 {
+    background-color: #fff7ed;
+    color: #1f2937;
+}
+
+/* TITLE COLOR */
+
+body.light-mode .sleepy-title {
+    color: #6d28d9;
+    text-shadow: 0 0 12px #c4b5fd;
+}
+
+/* PAGE TEXT */
+
+body.light-mode {
+    color: #1f2937;
+}
+</style>
 </head>
 
 <body class="bg-gray-900 text-white min-h-screen flex flex-col items-center px-4">
@@ -197,7 +248,12 @@ body > :not(.night-sky) {
     <div class="bg-gray-800 p-8 rounded-xl w-full max-w-xl mt-6">
         
 <!-- ANIMATED NIGHT SKY -->
-<div class="night-sky">
+<div class="night-sky"></div>
+    <!-- LIGHT MODE BUTTON -->
+        <button id="themeToggle"
+    class="fixed top-5 left-5 z-50 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3 px-5 rounded-full shadow-lg transition">
+    ☀️ Light Mode
+</button>
 
     <!-- Moon -->
     <div class="moon"></div>
@@ -424,9 +480,25 @@ body > :not(.night-sky) {
             }
 
         });
+            // LIGHT MODE BUTTON
 
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+
+        themeToggle.textContent = "🌙 Dark Mode";
+
+    } else {
+
+        themeToggle.textContent = "☀️ Light Mode";
+
+    }
+
+});
     </script>
-
-
     </body>
 </html>
