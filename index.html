@@ -14,39 +14,7 @@
     color: #c4b5fd;
     text-shadow: 0 0 15px #a78bfa;
     padding: 25px;
-    animation: sleepy 3s ease-in-out infinite;
 }
-
-.zzz-title {
-    display: inline-block;
-    font-size: 30px;
-    color: #67e8f9;
-    animation: zzzFloat 2s ease-in-out infinite;
-}
-
-@keyframes sleepy {
-    0%, 100% {
-        transform: translateY(0px) rotate(-1deg);
-    }
-
-    50% {
-        transform: translateY(5px) rotate(1deg);
-    }
-}
-
-@keyframes zzzFloat {
-    0% {
-        transform: translateY(5px);
-        opacity: 0.3;
-    }
-
-    100% {
-        transform: translateY(-15px);
-        opacity: 1;
-    }
-}
-
-/* NIGHT SKY BACKGROUND */
 
 body {
     position: relative;
@@ -54,21 +22,7 @@ body {
     overflow-x: hidden;
 }
 
-.night-sky {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
 
-    background:
-        radial-gradient(circle at 80% 15%, #27345c 0%, transparent 30%),
-        radial-gradient(circle at 15% 80%, #1c3150 0%, transparent 35%),
-        #0b1020;
-
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-}
 /* Keep website content above the sky */
 
 body > :not(.night-sky) {
@@ -76,235 +30,18 @@ body > :not(.night-sky) {
     z-index: 1;
 }
 
-/* MOON */
-
-.moon {
-    position: absolute;
-    top: 8%;
-    right: 12%;
-    width: 85px;
-    height: 85px;
-    border-radius: 50%;
-    background: #fff4c2;
-    box-shadow: 0 0 25px #fff4c2,
-                0 0 60px #fef3c7;
-}
-
-.moon::after {
-    content: "";
-    position: absolute;
-    top: -10px;
-    right: -18px;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: #151d35;
-}
-
-/* TWINKLING STARS */
-
-.star {
-    position: absolute;
-    color: white;
-    font-size: 22px;
-    animation: twinkle 2s ease-in-out infinite alternate;
-}
-
-.star:nth-of-type(even) {
-    animation-delay: 1s;
-}
-
-@keyframes twinkle {
-    from {
-        opacity: 0.2;
-        transform: scale(0.7);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1.3);
-    }
-}
-
-/* FLOATING CLOUDS */
-
-.cloud {
-    position: absolute;
-    font-size: 55px;
-    opacity: 0.35;
-    animation: floatCloud 18s linear infinite;
-}
-
-.cloud1 {
-    top: 25%;
-    left: -100px;
-}
-
-.cloud2 {
-    top: 55%;
-    left: -150px;
-    font-size: 75px;
-    animation-delay: 6s;
-}
-
-.cloud3 {
-    top: 75%;
-    left: -120px;
-    font-size: 45px;
-    animation-delay: 12s;
-}
-
-@keyframes floatCloud {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(120vw);
-    }
-}
-
-/* SLEEPING BEAR */
-
-.sleeping-bear {
-    position: absolute;
-    right: 7%;
-    bottom: 7%;
-    font-size: 55px;
-    animation: bearSleep 3s ease-in-out infinite;
-}
-
-@keyframes bearSleep {
-    0%, 100% {
-        transform: translateY(0) rotate(-5deg);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(5deg);
-    }
-}
-body.light-mode .night-sky {
-    background: linear-gradient(
-        to bottom,
-        #7dd3fc,
-        #bae6fd,
-        #fef3c7
-    );
-}
-
-/* MOON BECOMES SUN */
-
-body.light-mode .moon {
-    background: #facc15;
-    box-shadow: 0 0 30px #facc15,
-                0 0 70px #fde68a;
-}
-
-body.light-mode .moon::after {
-    display: none;
-}
-
-/* HIDE STARS */
-
-body.light-mode .star {
-    display: none;
-}
-
-/* BRIGHTER CLOUDS */
-
-body.light-mode .cloud {
-    opacity: 0.9;
-}
-
-/* LIGHT CALCULATOR */
-
-body.light-mode .bg-gray-800 {
-    background-color: #fff7ed;
-    color: #1f2937;
-}
-
-/* TITLE COLOR */
-
-body.light-mode .sleepy-title {
-    color: #6d28d9;
-    text-shadow: 0 0 12px #c4b5fd;
-}
-
-/* PAGE TEXT */
-
-body.light-mode {
-    color: #1f2937;
-}
-</style>
-</head>
-
+        </style>
+    </head>
 <body class="bg-gray-900 text-white min-h-screen flex flex-col items-center px-4">
 
     <h1 class="sleepy-title">
         How much of your life will you spend asleep?
-        <span class="zzz-title">Zzz...</span>
     </h1>
 
     <div class="bg-gray-800 p-8 rounded-xl w-full max-w-xl mt-6">
-        
-<!-- ANIMATED NIGHT SKY -->
-<div class="night-sky"></div>
-    <!-- LIGHT MODE BUTTON -->
-        <button id="themeToggle"
-    class="fixed top-5 left-5 z-50 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-3 px-5 rounded-full shadow-lg transition">
-    ☀️ Light Mode
-</button>
-
-    <!-- Moon -->
-    <div class="moon"></div>
-
-    <!-- Twinkling stars -->
-    <span class="star" style="top:10%; left:10%;">✦</span>
-    <span class="star" style="top:20%; left:30%;">✧</span>
-    <span class="star" style="top:35%; left:75%;">✦</span>
-    <span class="star" style="top:15%; left:60%;">✧</span>
-    <span class="star" style="top:50%; left:20%;">✦</span>
-    <span class="star" style="top:65%; left:85%;">✧</span>
-    <span class="star" style="top:80%; left:40%;">✦</span>
-    <span class="star" style="top:75%; left:65%;">✧</span>
-    <span class="star" style="top:40%; left:45%;">✦</span>
-    <span class="star" style="top:90%; left:15%;">✧</span>
-
-    <!-- Floating clouds -->
-    <div class="cloud cloud1">☁️</div>
-    <div class="cloud cloud2">☁️</div>
-    <div class="cloud cloud3">☁️</div>
-
-    <!-- Sleeping bear -->
-    <div class="sleeping-bear">🐻💤</div>
+    
     <!-- SLEEPY WEBSITE TITLE -->
-
-<h1 class="sleepy-title">
-    How much of your life will you spend asleep?
-    <span class="zzz-title">Zzz...</span>
-</h1>
 </div>
-
-
-        <!-- Sleeping Character -->
-
-        <div class="relative flex flex-col items-center p-6">
-
-            <div class="text-7xl sleeping">
-                😴
-            </div>
-
-            <span class="zzz absolute text-cyan-400 text-2xl font-bold"
-                  style="top: 0; right: 30%;">
-                Zzz
-            </span>
-
-            <p class="text-gray-400 mt-4 italic">
-                Sweet dreams!
-            </p>
-
-        </div>
-
         <!-- Slider -->
 
         <label class="text-xl font-semibold">
@@ -480,25 +217,7 @@ body.light-mode {
             }
 
         });
-            // LIGHT MODE BUTTON
-
-const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", () => {
-
-    document.body.classList.toggle("light-mode");
-
-    if (document.body.classList.contains("light-mode")) {
-
-        themeToggle.textContent = "🌙 Dark Mode";
-
-    } else {
-
-        themeToggle.textContent = "☀️ Light Mode";
-
-    }
-
-});
+        
     </script>
     </body>
 </html>
